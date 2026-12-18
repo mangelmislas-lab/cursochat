@@ -1,4 +1,4 @@
-# Videoteca CARHI · Taller de IA
+# Videoteca · Taller de IA
 
 Sitio estático protegido con contraseña para Vercel.
 
