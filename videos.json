@@ -1,0 +1,35 @@
+[
+  {
+    "id": "chatgpt-en-la-practica",
+    "titulo": "ChatGPT en la práctica",
+    "descripcion": "Cuatro demos simuladas: del prompt débil al prompt RCTF, iterar, analizar archivos, verificar cifras y cuidar datos confidenciales.",
+    "categoria": "Fundamentos",
+    "duracion": "3 min",
+    "tipo": "interactivo",
+    "archivo": "/videos/chatgpt-en-la-practica.html",
+    "miniatura": "/thumbs/chatgpt-en-la-practica.jpg",
+    "estado": "disponible"
+  },
+  {
+    "id": "ejemplo-proximamente-1",
+    "titulo": "Prompts avanzados para analizar datos",
+    "descripcion": "Ejemplo de video próximo. Edita o borra esta entrada en videos.json.",
+    "categoria": "Nivel intermedio",
+    "duracion": "",
+    "tipo": "interactivo",
+    "archivo": "",
+    "miniatura": "",
+    "estado": "proximamente"
+  },
+  {
+    "id": "ejemplo-proximamente-2",
+    "titulo": "IA para presentaciones ejecutivas",
+    "descripcion": "Ejemplo de video próximo. Edita o borra esta entrada en videos.json.",
+    "categoria": "Nivel intermedio",
+    "duracion": "",
+    "tipo": "mp4",
+    "archivo": "",
+    "miniatura": "",
+    "estado": "proximamente"
+  }
+]
