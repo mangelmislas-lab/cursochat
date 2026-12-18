@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>Videoteca del Taller de IA · CARHI</title>
-<link rel="icon" href="/assets/carhi-logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +22,7 @@ a{color:inherit}
 <style>
 header{background:var(--navy);color:#fff;position:relative}
 header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--blue1) 0 33%,var(--blue2) 33% 66%,var(--teal2) 66%)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:18px 0}
+.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:12px;font:700 17px 'Poppins',sans-serif;text-decoration:none}
 .brand img{width:52px;height:52px;object-fit:contain;background:#fff;border-radius:14px;padding:6px}
 .out{color:#BFE6EF;font-size:14px;font-weight:600;text-decoration:none;padding:10px 14px;border-radius:10px;border:1px solid rgba(61,172,200,.4)}
@@ -37,25 +36,26 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;ba
 .stats div{padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(61,172,200,.3);font-size:15px}
 .stats b{font-family:'Poppins';color:var(--teal);font-size:18px;margin-right:4px}
 .feat{display:block;text-decoration:none;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(0,0,0,.4);position:relative;aspect-ratio:16/9}
-.feat img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.feat:hover img{transform:scale(1.03)}
+.feat{background:linear-gradient(135deg,var(--navy),var(--blue1) 60%,var(--teal))}
+.feat img,.feat video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.feat:hover img,.feat:hover video{transform:scale(1.03)}
 .feat .play{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 40%,rgba(19,21,78,.75))}
 .feat .play span{width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--blue2),var(--teal));display:grid;place-items:center;box-shadow:0 0 0 12px rgba(61,172,200,.25)}
 .feat .cap{position:absolute;left:20px;bottom:16px;right:20px;color:#fff;font:600 16px 'Poppins',sans-serif}
 @media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px}}
-@media(max-width:480px){.brand{font-size:15px}.brand img{width:44px;height:44px}}
+@media(max-width:480px){.brand{font-size:16px}}
 </style>
 <header>
   <div class="wrap">
     <div class="top">
-      <a class="brand" href="/"><img src="/assets/carhi-logo.png" alt="CARHI">Videoteca · Taller de IA</a>
+      <a class="brand" href="/">Videoteca · Taller de IA</a>
       <a class="out" href="/logout">Salir</a>
     </div>
     <div class="hero">
       <div>
         <span class="tag">Material exclusivo para participantes</span>
         <h1>Aprende IA <span>haciéndola</span>, a tu ritmo</h1>
-        <p>Videos interactivos con demos reales, ejercicios y prompts listos para copiar. Vuelve cuando quieras repasar.</p>
+        <p>Videos del curso y prácticas interactivas con ejercicios y prompts listos para copiar. Vuelve cuando quieras repasar.</p>
         <div class="stats" id="stats"></div>
       </div>
       <a class="feat" id="feat" href="#"><img id="featImg" alt=""><div class="play"><span><svg width="34" height="34" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div><div class="cap" id="featCap"></div></a>
@@ -79,7 +79,10 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;ba
 .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(19,21,78,.1);text-decoration:none;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
 a.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(19,21,78,.16)}
 .th{aspect-ratio:16/9;position:relative;background:linear-gradient(135deg,var(--navy),var(--blue1) 60%,var(--teal));display:grid;place-items:center}
-.th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th img,.th video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.th video{opacity:0;transition:opacity .3s;z-index:1}.th video.ready{opacity:1}
+.th .dur,.th .soon{z-index:2}
+.th .dur[hidden]{display:none}
 .th .ph{color:rgba(255,255,255,.9);font:700 18px 'Poppins',sans-serif;text-align:center;padding:20px}
 .th .dur{position:absolute;right:10px;bottom:10px;background:rgba(19,21,78,.85);color:#fff;font-size:13px;font-weight:600;padding:3px 10px;border-radius:8px}
 .th .soon{position:absolute;left:10px;top:10px;background:#fff;color:var(--navy);font-size:12px;font-weight:700;padding:4px 10px;border-radius:8px}
@@ -120,8 +123,10 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const tipo = v => v.tipo === 'interactivo' ? '<span class="chip i">Interactivo</span>' : '<span class="chip">Video</span>';
 
   function card(v) {
-    const thumb = v.miniatura ? `<img src="${esc(v.miniatura)}" alt="" loading="lazy">` : `<div class="ph">${esc(v.titulo)}</div>`;
-    const inner = `<div class="th">${thumb}${v.duracion ? `<span class="dur">${esc(v.duracion)}</span>` : ''}${ok(v) ? '' : '<span class="soon">Próximamente</span>'}</div>
+    const thumb = v.miniatura ? `<img src="${esc(v.miniatura)}" alt="" loading="lazy">`
+      : (v.tipo === 'mp4' && ok(v)) ? `<video class="vt" src="${esc(v.archivo)}#t=4" preload="metadata" muted playsinline tabindex="-1" aria-hidden="true" data-id="${esc(v.id)}"></video><div class="ph">${esc(v.titulo)}</div>`
+      : `<div class="ph">${esc(v.titulo)}</div>`;
+    const inner = `<div class="th">${thumb}<span class="dur"${v.duracion ? '' : ' hidden'}>${esc(v.duracion)}</span>${ok(v) ? '' : '<span class="soon">Próximamente</span>'}</div>
       <div class="bd"><div class="meta"><span class="chip">${esc(v.categoria)}</span>${tipo(v)}</div><h3>${esc(v.titulo)}</h3><p>${esc(v.descripcion)}</p></div>`;
     return ok(v) ? `<a class="card" href="${link(v)}">${inner}</a>` : `<div class="card dis" aria-disabled="true">${inner}</div>`;
   }
@@ -131,6 +136,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     const list = videos.filter(v => (cat === 'Todos' || v.categoria === cat) &&
       (!term || (v.titulo + ' ' + v.descripcion + ' ' + v.categoria).toLowerCase().includes(term)));
     $('grid').innerHTML = list.map(card).join('');
+    $('grid').querySelectorAll('video.vt').forEach(el => {
+      el.addEventListener('loadeddata', () => el.classList.add('ready'));
+      el.addEventListener('loadedmetadata', () => { const d = el.closest('.th').querySelector('.dur');
+        if (d.hidden && isFinite(el.duration)) { const m = Math.round(el.duration / 60); d.textContent = (m < 1 ? '<1' : m) + ' min'; d.hidden = false; } });
+    });
     $('empty').classList.toggle('on', !list.length);
   }
 
@@ -144,7 +154,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
     $('q').oninput = draw;
     $('stats').innerHTML = `<div><b>${live.length}</b>${live.length === 1 ? 'video disponible' : 'videos disponibles'}</div><div><b>${live.filter(v => v.tipo === 'interactivo').length}</b>con ejercicios</div>`;
     const f = live[0];
-    if (f) { $('feat').href = link(f); $('featCap').textContent = 'Recomendado: ' + f.titulo; if (f.miniatura) $('featImg').src = f.miniatura; }
+    if (f) { $('feat').href = link(f); $('featCap').textContent = 'Empieza aquí: ' + f.titulo;
+      if (f.miniatura) $('featImg').src = f.miniatura;
+      else if (f.tipo === 'mp4') { const vd = document.createElement('video'); vd.src = f.archivo + '#t=4'; vd.preload = 'metadata'; vd.muted = true; vd.playsInline = true; vd.setAttribute('aria-hidden', 'true'); $('featImg').replaceWith(vd); } }
     else $('feat').style.display = 'none';
     draw();
   }).catch(() => { $('empty').textContent = 'No se pudo cargar la lista de videos.'; $('empty').classList.add('on'); });

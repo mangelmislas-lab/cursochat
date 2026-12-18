@@ -3,8 +3,8 @@
 import { next } from '@vercel/functions';
 
 export const config = {
-  // Corre en todas las rutas excepto el logo y el favicon (los necesita la página de acceso)
-  matcher: ['/((?!assets/|favicon.ico).*)'],
+  // Corre en todas las rutas excepto el favicon
+  matcher: ['/((?!favicon.ico).*)'],
 };
 
 const COOKIE = 'carhi_auth';

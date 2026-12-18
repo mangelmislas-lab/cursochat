@@ -1,4 +1,4 @@
-# Videoteca · Taller de IA
+# Videoteca CARHI · Taller de IA
 
 Sitio estático protegido con contraseña para Vercel.
 
@@ -9,7 +9,6 @@ Sitio estático protegido con contraseña para Vercel.
 - `videos.json` – **lista de videos** (aquí agregas o quitas videos)
 - `videos/` – archivos de los videos (HTML interactivo o MP4)
 - `thumbs/` – miniaturas (JPG 16:9)
-- `assets/` – logo
 - `middleware.js` – protege todo el sitio con contraseña (se lee de la variable SITE_PASSWORD)
 
 ## Variables de entorno en Vercel
@@ -39,5 +38,12 @@ Sitio estático protegido con contraseña para Vercel.
 - Las dos entradas "Próximamente" que vienen de ejemplo se pueden borrar.
 
 4. Sube los cambios (GitHub o `vercel --prod`) y Vercel publica en segundos.
+
+## Videos MP4 actuales
+Copia los archivos de Drive a `videos/` con estos nombres exactos:
+- `Cap_00_Chagpt.mp4` → `videos/cap-00-chatgpt.mp4`
+- `Cap_01_Como usar Chatgpt.mp4` → `videos/cap-01-como-usar-chatgpt.mp4`
+
+La miniatura y la duración se toman del propio video automáticamente.
 
 Nota: Vercel limita cada archivo subido; para MP4 pesados conviene alojarlos en otro servicio y poner su URL https en `archivo`.
